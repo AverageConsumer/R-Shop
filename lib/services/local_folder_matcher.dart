@@ -1,5 +1,6 @@
 import '../models/system_model.dart';
 import 'romm_api_service.dart';
+import 'romm_platform_matcher.dart';
 
 class LocalFolderMatcher {
   LocalFolderMatcher._();
@@ -17,6 +18,7 @@ class LocalFolderMatcher {
     'wii': [],
     'wiiu': [],
     'switch': ['nsp'],
+    'switch2': ['ns2'],
     'psx': ['ps1', 'playstation', 'playstation1'],
     'ps2': ['playstation2'],
     'ps3': ['playstation3'],
@@ -149,6 +151,11 @@ class LocalFolderMatcher {
       if (normalized == slugNorm ||
           normalized == fsSlugNorm ||
           normalized == nameNorm) {
+        final switchId = RommPlatformMatcher.switchSystemId(platform);
+        if (switchId != null) {
+          if (systemIds.contains(switchId)) return switchId;
+          continue;
+        }
         // Find which system this platform is matched to
         for (final system in systems) {
           if (system.id == platform.slug ||

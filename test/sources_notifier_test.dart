@@ -559,6 +559,30 @@ void main() {
   });
 
   group('SourcesNotifier — ensureSystemsForSource', () {
+    test('discovering Switch 2 preserves the existing Switch library', () async {
+      final storage = await _storageWithSystem(systemId: 'switch');
+      final notifier = SourcesNotifier(storage);
+      await notifier.ready;
+      await notifier.addSource(_romm(platforms: const {'switch': 7}));
+      const ids = {'switch': 7, 'switch2': 29};
+      await notifier.updateKnownPlatforms('s1', ids);
+      final source = notifier.state.sources.single;
+      final added = await notifier.ensureSystemsForSource(source, basePath: '/new');
+      expect(added.ids, ['switch2']);
+      expect(added.names, ['Nintendo Switch 2']);
+      final again = await notifier.ensureSystemsForSource(source, basePath: '/new');
+      expect(again.ids, isEmpty);
+
+      final saved = (await storage.loadConfig())!;
+      final systems = {for (final s in saved.systems) s.id: s};
+      expect(saved.systems, hasLength(2));
+      expect(systems['switch']!.targetFolder, '/roms/switch');
+      expect(systems['switch2']!.targetFolder, '/new/switch2');
+      for (final entry in ids.entries) {
+        expect(systems[entry.key]!.providers.single.platformId, entry.value);
+      }
+    });
+
     test('creates missing systems with autoExtract off', () async {
       final storage = _storageInTempDir();
       final notifier = SourcesNotifier(storage);

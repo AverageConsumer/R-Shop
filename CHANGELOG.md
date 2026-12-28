@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [1.9.0] — 2026-12-28
+
+### Added
+- Nintendo Switch 2 as a separate library system with RomM matching and local folder detection (#19). Keep Switch games in `switch` and Switch 2 games in `switch2` or `switch-2` because both systems use the same file extensions.
+
+### Fixed
+- Prevent game counts from overflowing on narrow home screen tiles (thanks to @yangyws for #18).
+
 ## [1.8.0] — 2026-10-18
 
 ### Added

@@ -16,6 +16,7 @@ class RommPlatformMatcher {
     'wii': 5,
     'wiiu': 41,
     'switch': 130,
+    'switch2': 508,
     'psx': 7,
     'ps2': 8,
     'ps3': 9,
@@ -76,10 +77,33 @@ class RommPlatformMatcher {
     return value.toLowerCase().replaceAll(RegExp(r'[-_]'), '');
   }
 
+  // RomM uses switch-2. A custom filesystem slug must not cause
+  // one server platform to be mapped to both Switch generations.
+  static String? switchSystemId(RommPlatform platform) {
+    String? identify(String value) {
+      final id = _normalize(value).replaceAll(' ', '');
+      if (id == 'switch2' || id == 'nintendoswitch2') return 'switch2';
+      if (id == 'switch' || id == 'nintendoswitch') return 'switch';
+      return null;
+    }
+
+    final slug = identify(platform.slug);
+    if (slug != null) return slug;
+    if (platform.igdbId == _igdbIdMap['switch2']) return 'switch2';
+    if (platform.igdbId == _igdbIdMap['switch']) return 'switch';
+    return identify(platform.fsSlug) ?? identify(platform.name);
+  }
+
   static RommPlatform? findMatch(
     String systemId,
     List<RommPlatform> platforms,
   ) {
+    if (systemId == 'switch' || systemId == 'switch2') {
+      final matches = platforms.where((p) => switchSystemId(p) == systemId);
+      return matches.where((p) => _normalize(p.slug) == systemId).firstOrNull ??
+          matches.firstOrNull;
+    }
+
     // 1. Exact match on slug
     for (final p in platforms) {
       if (systemId == p.slug) return p;

@@ -30,7 +30,7 @@ void main() {
       final ids = SystemModel.supportedSystems.map((s) => s.id).toList();
       expect(ids.toSet().length, ids.length);
       expect(ids, containsAll(['xbox', 'xbox360']));
-      expect(ids.length, 69);
+      expect(ids.length, 70);
     });
   });
 

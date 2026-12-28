@@ -134,6 +134,16 @@ class SystemModel {
       accentColor: Color(0xFFE60012),
     ),
     SystemModel(
+      id: 'switch2',
+      name: 'Nintendo Switch 2',
+      manufacturer: 'Nintendo',
+      releaseYear: 2025,
+      isZipped: false,
+      romExtensions: ['.nsp', '.xci'],
+      iconName: 'nintendo_switch_2.svg',
+      accentColor: Color(0xFFFF404A),
+    ),
+    SystemModel(
       id: 'gb',
       name: 'Game Boy',
       manufacturer: 'Nintendo',

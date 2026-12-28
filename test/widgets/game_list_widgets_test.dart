@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:retro_eshop/features/game_list/widgets/game_grid.dart';
 import 'package:retro_eshop/features/game_list/widgets/game_list_header.dart';
+import 'package:retro_eshop/l10n/app_localizations.dart';
 import 'package:retro_eshop/models/system_model.dart';
 import 'package:retro_eshop/services/disk_space_service.dart';
 import 'package:retro_eshop/widgets/base_game_card.dart';
@@ -86,10 +87,8 @@ void main() {
         ]),
       ));
 
-      expect(
-        find.textContaining('Local files only'),
-        findsOneWidget,
-      );
+      final strings = L.of(tester.element(find.byType(GameListHeader)));
+      expect(find.text(strings.gameList_localFilesOnly), findsOneWidget);
     });
 
     testWidgets('no local-only banner when not local', (tester) async {
@@ -99,7 +98,8 @@ void main() {
         ]),
       ));
 
-      expect(find.textContaining('Local files only'), findsNothing);
+      final strings = L.of(tester.element(find.byType(GameListHeader)));
+      expect(find.text(strings.gameList_localFilesOnly), findsNothing);
     });
 
     testWidgets('shows folder path when targetFolder set', (tester) async {

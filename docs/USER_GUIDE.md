@@ -568,7 +568,9 @@ The PlayStation layout uses symbol buttons:
 
 ## Supported Systems
 
-R-Shop supports 29 systems across 5 manufacturers. All systems support archive formats (`.zip`, `.7z`, `.rar`) in addition to their native ROM extensions.
+R-Shop supports 70 systems. All systems support archive formats (`.zip`, `.7z`, `.rar`) in addition to their native ROM extensions.
+
+Keep Nintendo Switch and Nintendo Switch 2 games in separate folders. R-Shop recognizes `switch2`, `switch-2`, `NS2` and `Nintendo Switch 2` for the newer console. File extensions alone cannot distinguish the two. A connected RomM source can discover the new platform during the startup check. The default destination for newly discovered Switch 2 games is `switch2`.
 
 ### Nintendo
 
@@ -586,6 +588,7 @@ R-Shop supports 29 systems across 5 manufacturers. All systems support archive f
 | Nintendo 3DS | `n3ds` | 2011 | `.3ds`, `.cia` |
 | Nintendo Wii U | `wiiu` | 2012 | `.wua`, `.wud`, `.wux`, `.rpx` |
 | Nintendo Switch | `switch` | 2017 | `.nsp`, `.xci` |
+| Nintendo Switch 2 | `switch2` | 2025 | `.nsp`, `.xci` |
 
 ### Sony
 
